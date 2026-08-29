@@ -24,6 +24,17 @@ public class FieldNotebookApp {
            nb.sightingsOver(2).stream().map(Sighting::describe)
                 .collect(Collectors.toList())
         );
+        System.out.println("---");
+        nb.add(new WeatherNote(LocalDate.of(2026, 3, 14), 40.0, "Sunny"));
+        nb.describeAll();
+
+        System.out.println("---");
+        System.out.printf("Total organisms: %d%n", NotebookQueries.totalOrganisms(nb));
+        System.out.printf("Species seen: %s%n", NotebookQueries.speciesSeen(nb));
+        System.out.printf("Sightings Over: %s%n", NotebookQueries.sightingsOver(nb, 2));
+        System.out.printf("Busiest species: %s%n", NotebookQueries.busiestSpecies(nb));
+        System.out.printf("Sight as String: %s%n", NotebookQueries.sightingListAsString(nb));
+        System.out.printf("Group by Month: %s%n", NotebookQueries.groupBYMonth(nb));
 
     }
 }
